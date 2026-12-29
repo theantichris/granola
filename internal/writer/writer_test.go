@@ -370,6 +370,8 @@ func TestSanitizeFilename(t *testing.T) {
 			{"Title*With*Stars", "id-5", "Title_With_Stars"},
 			{"", "id-6", "id-6"},
 			{"   ", "id-7", "id-7"},
+			{strings.Repeat("я", 101), "id-8", strings.Repeat("я", 100)},
+			{strings.Repeat("a", 99) + "界!", "id-9", strings.Repeat("a", 99) + "界"},
 		}
 
 		for _, tt := range tests {

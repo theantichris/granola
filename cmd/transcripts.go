@@ -12,14 +12,15 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 	"github.com/theantichris/granola/internal/cache"
+	"github.com/theantichris/granola/internal/filename"
 	"github.com/theantichris/granola/internal/transcript"
 )
 
 var (
-	ErrTranscriptCmdInit  = errors.New("failed to initialize the transcripts command")
-	ErrTranscriptExport   = errors.New("failed to export transcripts")
-	ErrCacheFileNotFound  = errors.New("cache file not found")
-	invalidCharsRegex     = regexp.MustCompile(`[<>:"/\\|?*\x00-\x1f]`)
+	ErrTranscriptCmdInit = errors.New("failed to initialize the transcripts command")
+	ErrTranscriptExport  = errors.New("failed to export transcripts")
+	ErrCacheFileNotFound = errors.New("cache file not found")
+	invalidCharsRegex    = regexp.MustCompile(`[<>:"/\\|?*\x00-\x1f]`)
 )
 
 // NewTranscriptsCmd creates a new transcripts command and binds its flags.
@@ -133,10 +134,7 @@ func writeTranscripts(logger *log.Logger) error {
 // sanitizeFilename removes invalid characters and limits length.
 func sanitizeFilename(name string) string {
 	name = invalidCharsRegex.ReplaceAllString(name, "_")
-	if len(name) > 100 {
-		name = name[:100]
-	}
-	return name
+	return filename.LimitStem(name)
 }
 
 // makeUnique ensures filename is unique by appending a number if needed.
