@@ -11,6 +11,7 @@ import (
 	"github.com/spf13/afero"
 	"github.com/theantichris/granola/internal/api"
 	"github.com/theantichris/granola/internal/converter"
+	"github.com/theantichris/granola/internal/filename"
 )
 
 var invalidFileChars = regexp.MustCompile(`[<>:"/\\|?*\x00-\x1f]`)
@@ -108,12 +109,7 @@ func sanitizeFilename(title, id string) string {
 		name = "untitled"
 	}
 
-	// Limit length to 100 characters for filesystem compatibility
-	if len(name) > 100 {
-		name = name[:100]
-	}
-
-	return name
+	return filename.LimitStem(name)
 }
 
 // makeUnique appends a number to a filename if it already exists.

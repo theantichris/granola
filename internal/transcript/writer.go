@@ -9,6 +9,7 @@ import (
 
 	"github.com/spf13/afero"
 	"github.com/theantichris/granola/internal/api"
+	"github.com/theantichris/granola/internal/filename"
 	"github.com/theantichris/granola/internal/prosemirror"
 )
 
@@ -149,10 +150,7 @@ func generateFilename(title, id string) string {
 // sanitizeFilename removes invalid characters and limits length.
 func sanitizeFilename(name string) string {
 	name = invalidCharsRegex.ReplaceAllString(name, "_")
-	if len(name) > 100 {
-		name = name[:100]
-	}
-	return name
+	return filename.LimitStem(name)
 }
 
 // makeUnique ensures filename is unique by appending a number if needed.
